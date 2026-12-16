@@ -1,0 +1,30 @@
+# Search hygiene for ripgrep (and tools honoring .rgignore).
+# Excludes generated, build, vendor, virtual-env, and cache directories so
+# humans and AI agents never accidentally read or edit stale duplicate files.
+
+build/
+dist/
+out/
+target/
+node_modules/
+.venv/
+venv/
+vendor/
+third_party/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+.nuxt/
+coverage/
+htmlcov/
+logs/
+*.min.js
+*.min.css
+*.map
+*.lock
+package-lock.json
+poetry.lock
+uv.lock
+pnpm-lock.yaml

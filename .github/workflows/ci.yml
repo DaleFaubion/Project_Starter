@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  parity-and-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check shell script syntax
+        run: bash -n setup.sh .githooks/pre-commit .githooks/pre-push scripts/run_checks.sh
+
+      - name: Verify code reading map freshness
+        run: python3 scripts/generate_code_map.py --check
+
+      - name: Verify doc, link, anchor, hook, and CI parity
+        run: python3 scripts/check_doc_parity.py --strict
+
+      - name: Run local fast check suite
+        run: ./scripts/run_checks.sh
+
+  # === CODE-HEALTH GATES (Uncomment and adapt to your stack; see STARTER_GUIDE.md) ===
+  # python-quality:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-python@v5
+  #       with:
+  #         python-version: "3.12"
+  #     - run: pip install -r requirements-dev.txt
+  #     - run: ruff check .
+  #     - run: mypy --strict src scripts
+  #     - run: vulture src --min-confidence 80
+  #     - run: lint-imports
+  #     - run: pytest -q
+  #
+  # duplication-check:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: "22"
+  #     - run: npx --yes jscpd src --min-lines 10 --min-tokens 70 --threshold 5

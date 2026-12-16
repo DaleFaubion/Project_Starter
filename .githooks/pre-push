@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Versioned pre-push hook (activated via `./setup.sh` -> `git config core.hooksPath .githooks`).
+# Runs the full fast check suite before pushing.
+
+set -euo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+exec "$ROOT_DIR/scripts/run_checks.sh"

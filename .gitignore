@@ -1,0 +1,40 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# JS / TS
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+*.tsbuildinfo
+
+# General build & logs
+target/
+out/
+logs/
+*.log
+tmp/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

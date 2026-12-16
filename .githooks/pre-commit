@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Versioned pre-commit hook (activated via `./setup.sh` -> `git config core.hooksPath .githooks`).
+# Mirrors required checks in scripts/run_checks.sh and .github/workflows/ci.yml.
+
+set -euo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+cd "$ROOT_DIR"
+
+PYTHON_BIN="python3"
+if [ -x "$ROOT_DIR/.venv/bin/python" ]; then
+  PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
+elif [ -x "$ROOT_DIR/venv/bin/python" ]; then
+  PYTHON_BIN="$ROOT_DIR/venv/bin/python"
+fi
+
+bash -n setup.sh .githooks/pre-commit .githooks/pre-push scripts/run_checks.sh
+
+PYTHONDONTWRITEBYTECODE=1 "$PYTHON_BIN" scripts/generate_code_map.py --check
+PYTHONDONTWRITEBYTECODE=1 "$PYTHON_BIN" scripts/check_doc_parity.py --strict
+
+# Uncomment once your project toolchain is installed:
+# ruff check .
+# mypy --strict src scripts
+# npx eslint .
